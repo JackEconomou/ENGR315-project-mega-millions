@@ -2,6 +2,7 @@ import numpy as np
 from scipy.stats import ttest_1samp, ttest_ind, chisquare, norm
 import pandas as pd
 import matplotlib.pyplot as plt
+from datetime import datetime
 
 file_path = "/Mega-Millions.csv"
 
@@ -51,9 +52,14 @@ print(sig_diff(dataframe))
 
 
 #  3. What is the longest gap (measured in number of consecutive draws) that any individual Mega Ball number has gone without being drawn?
-# need to pulll out the dates from the csv file
-# Will also use a for loop to calculate the longest span between dates where number x was pulled.
-# Likely to be done 24 times since there are 24 numbers the megaball can be.
+# Pull the dates that are in data frame as DD/MM/YYYY format and convert to a readable data type.
+# Gather the Mega Ball numbers and store them in a list (01 to 25)
+# Likely in a for loop, measure the number of consecutive draws that each Mega Ball nummber has gone without being drawn and store as a variable.
+# Within the loop, compare the variable to a "gap" variable whose inital value is set to 0. If the variable is greater than "gap", that 
+# variable is stored as the new "gap".
 def longest_gap (dataframe):
+    rawdates = dataframe['Draw Date']
+
+
     return longest_gap
     
