@@ -34,7 +34,10 @@ Conclusions:
 
 Question 1 (populated later):
 
+
+Question 2:
 As a result of Tuesday's and Friday's averages being so close together there is no significant difference so sig_diff returns False when we run the program.
+
 
 Question 3 (populated later):
 
