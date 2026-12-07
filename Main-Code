@@ -2,6 +2,7 @@ import numpy as np
 from scipy.stats import ttest_1samp, ttest_ind, chisquare, norm
 import pandas as pd
 import matplotlib.pyplot as plt
+from datetime import datetime
 
 file_path = "/Mega-Millions.csv"
 
@@ -51,9 +52,49 @@ print(sig_diff(dataframe))
 
 
 #  3. What is the longest gap (measured in number of consecutive draws) that any individual Mega Ball number has gone without being drawn?
-# need to pulll out the dates from the csv file
-# Will also use a for loop to calculate the longest span between dates where number x was pulled.
-# Likely to be done 24 times since there are 24 numbers the megaball can be.
-def longest_gap (dataframe):
-    return longest_gap
-    
+# Pull the dates that are in data frame as DD/MM/YYYY format and convert to a readable data type.
+# Gather the Mega Ball numbers and store them in a list (01 to 25)
+# Likely in a for loop, measure the number of consecutive draws that each Mega Ball nummber has gone without being drawn and store as a variable.
+# Within the loop, compare the variable to a "gap" variable whose inital value is set to 0. If the variable is greater than "gap", that 
+# variable is stored as the new "gap".
+
+    # Convert dates from strings to actual datetimes so sorting is easier
+def longest_gap(dataframe):
+    df = dataframe.copy()
+    df["Draw Date"] = pd.to_datetime(df["Draw Date"])
+
+    # CSV file is from newest to oldest, so do oldest to newest and reset the index
+    # This makes index so that the draw number is in time order
+    df = df.sort_values("Draw Date").reset_index(drop=True)
+
+    all_balls = sorted(df["Mega Ball"].unique())
+
+    results = []
+
+    # Create one pass per Mega Ball number
+    for ball in all_balls:
+        # Indices for draw numbers for every draw a number was pulled
+        index = df.index[df["Mega Ball"] == ball].tolist()
+       
+        # Gap between 2 consecutive appearances is the difference in indices - 1
+        # Create for loop to compare neighboring indices
+        ball_longest = 0
+        for i in range(1, len(index)):
+            gap = index[i] - index[ i - 1 ] - 1
+            if gap > ball_longest:
+                ball_longest = gap
+        results.append({"Mega Ball number": ball, "Longest gap in days": ball_longest})
+
+    out = pd.DataFrame(results)
+
+    # Want to keep Mega Ball numbers 1 through 25
+    out = out[out["Mega Ball"] <= 25]
+
+    # Sort Mega Ball numbers in order from 1 to 25
+    out = out.sort_values("Mega Ball", ascending=True)
+    return out.reset_index(drop = True)
+
+if __name__ == "__main__":
+    data = pd.read_csv("Mega-Millions.csv")
+    gaps = longest_gap(data)
+    print(gaps.to_string(index = False))    
