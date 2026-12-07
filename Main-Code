@@ -83,7 +83,7 @@ def longest_gap(dataframe):
             gap = index[i] - index[ i - 1 ] - 1
             if gap > ball_longest:
                 ball_longest = gap
-        results.append({"Mega Ball": ball, "Longest gap": ball_longest})
+        results.append({"Mega Ball number": ball, "Longest gap in days": ball_longest})
 
     out = pd.DataFrame(results)
 
