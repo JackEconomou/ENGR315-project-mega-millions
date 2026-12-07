@@ -9,7 +9,7 @@ file_path = "Mega-Millions.csv"
 dataframe = pd.read_csv(file_path)
 
 #  1. Is there an even distribution between mega ball numbers drawn?
-# Can be solved with multpiple ways. 
+# Can be solved with multiple ways. 
 # Morgul recommended that we compare individual numbers with paired ttests:
 # ie. (2-3, 2-4, 2-5, 2-6, 2-8, 2-9, 2-10, etc...)
 # Most likely utilizing a for loop and chi^2
@@ -133,7 +133,6 @@ Max_picked_Obs = np.max(Observed_Counts)
 Chi_stat, P_Value = chisquare(f_obs = Observed_Counts, f_exp = expected_count)
 
 
-<<<<<<< Updated upstream
 #  3. What is the longest gap (measured in number of consecutive draws) that any individual Mega Ball number has gone without being drawn?
 # Pull the dates that are in data frame as DD/MM/YYYY format and convert to a readable data type.
 # Gather the Mega Ball numbers and store them in a list (01 to 25)
@@ -166,7 +165,7 @@ def longest_gap(dataframe):
             gap = index[i] - index[ i - 1 ] - 1
             if gap > ball_longest:
                 ball_longest = gap
-        results.append({"Mega Ball number": ball, "Longest gap in days": ball_longest})
+        results.append({"Mega Ball": ball, "Longest gap in days": ball_longest})
 
     out = pd.DataFrame(results)
 
@@ -180,8 +179,7 @@ def longest_gap(dataframe):
 if __name__ == "__main__":
     data = pd.read_csv("Mega-Millions.csv")
     gaps = longest_gap(data)
-    print(gaps.to_string(index = False))        print(gaps.to_string(index = False))    
-=======
+    print(gaps.to_string(index = False))  
 plt.figure(figsize=(8, 5))
 plt.hist(
     NTD,
@@ -208,4 +206,3 @@ plt.title('Mega Ball Draw Frequency Distribution')
 plt.legend()
 plt.tight_layout()
 plt.show()"""
->>>>>>> Stashed changes
