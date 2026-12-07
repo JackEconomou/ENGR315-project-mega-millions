@@ -60,14 +60,14 @@ print(sig_diff(dataframe))
 
     # Convert dates from strings to actual datetimes so sorting is easier
 def longest_gap(dataframe):
-    df.dataframe.copy()
+    df = dataframe.copy()
     df["Draw Date"] = pd.to_datetime(df["Draw Date"])
 
     # CSV file is from newest to oldest, so do oldest to newest and reset the index
     # This makes index so that the draw number is in time order
     df = df.sort_values("Draw Date").reset_index(drop=True)
 
-    all_balls = sorted(df["Mega ball"].unique())
+    all_balls = sorted(df["Mega Ball"].unique())
 
     results = []
 
@@ -83,15 +83,15 @@ def longest_gap(dataframe):
             gap = index[i] - index[ i - 1 ] - 1
             if gap > ball_longest:
                 ball_longest = gap
-        results.append({"Mega ball": ball, "Longest gap": ball_longest})
+        results.append({"Mega Ball": ball, "Longest gap": ball_longest})
 
     out = pd.DataFrame(results)
 
     # Want to keep Mega Ball numbers 1 through 25
-    out = out[out["Mega ball"] <= 25]
+    out = out[out["Mega Ball"] <= 25]
 
     # Sort Mega Ball numbers in order from 1 to 25
-    out = out.sort_values("Mega ball", ascending=True)
+    out = out.sort_values("Mega Ball", ascending=True)
     return out.reset_index(drop = True)
 
 if __name__ == "__main__":
