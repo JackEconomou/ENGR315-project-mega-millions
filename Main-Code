@@ -2,17 +2,20 @@ import numpy as np
 from scipy.stats import ttest_1samp, ttest_ind, chisquare, norm
 import pandas as pd
 import matplotlib.pyplot as plt
-from datetime import datetime
 
 file_path = "Mega-Millions.csv"
 
 dataframe = pd.read_csv(file_path)
 
 #  1. Is there an even distribution between mega ball numbers drawn?
-# Can be solved with multiple ways. 
-# Morgul recommended that we compare individual numbers with paired ttests:
-# ie. (2-3, 2-4, 2-5, 2-6, 2-8, 2-9, 2-10, etc...)
-# Most likely utilizing a for loop and chi^2
+# Can be solved with multpiple ways. 
+# Morgul recommended that we compare individual numbers with paired ttests:# ie. (1-2, 1-3, 1-4, 1-5, 1-6, 1-8, 1-9, 1-10, etc...)
+#The independent ttests should print if the difference betweeen the two mega ball numbers
+# are significant and which pair carries the more significant difference.
+#The "simpler" way to do this is with a chi^2 test. The chi^2 test will have the Mega Ball nummbers
+# themselves acting as bins. ( bins = np.linspace( 1, 52)) The bins will get filled with the count of how many times said number
+# is pulled. The test will have its mean and standard deviation calculated like it was in the previous project/ exam
+# Most likely utilizing a for loop, independent ttests, and chi^2
 def dist_mb_numb(dataframe):
     Numerical_MBNumbers = sorted(dataframe['Mega Ball'].dropna().unique()) #Putting the Mega Ball numbers in order from low to high
 # for ease of calculation and comparison.
@@ -86,8 +89,9 @@ def dist_mb_numb(dataframe):
 
     Chi_stat, P_Value = chisquare(f_obs = Observed_Counts, f_exp = expected_count)
 
-    return dataframe, Number_of_Times_Drawn,rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, Expected_Avg, expected_std
+    return dataframe, Number_of_Times_Drawn, rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, Expected_Avg, expected_std
 
+dataframe, Number_of_Times_Drawn, rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, Expected_Avg, expected_std = dist_mb_numb(dataframe)
 print(f"Total draws in dataset: {len(dataframe)}")
 print(f"Number 1 drawn as Mega Ball: {Number_of_Times_Drawn} times\n")
 
@@ -96,24 +100,12 @@ print(rejected_MB[['Comparing Number', 'Number of Times Drawn', 'The difference 
 print(accepted_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
 
 plt.figure(figsize=(8, 5))
-plt.hist(
-    NTD,
-    bins=bins_inf,
-    alpha=0.6,
-    edgecolor='black',
-    label='Observed Draw Counts',
-    )
+plt.hist( NTD, bins=bins_inf, alpha=0.6, edgecolor='black', label='Observed Draw Counts',)
 
 x = np.linspace(Picked_least, Picked_most, 100)
-bin_width = bins[1] - bins[0]
+bin_width = bins_inf[1] - bins_inf[0]
 curve_y = (norm.pdf(x, loc=Expected_Avg, scale=expected_std)*len(NTD)*bin_width)
-plt.plot(
-    x,
-    curve_y,
-    linewidth=2,
-    color='r',
-    label='Expected Normal Distribution',
-)
+plt.plot( x, curve_y, linewidth=2, color='r', label='Expected Normal Distribution',)
 
 plt.xlabel('Number of Times Drawn')
 plt.ylabel('Count of Mega Ball Numbers')
@@ -121,6 +113,7 @@ plt.title('Mega Ball Draw Frequency Distribution')
 plt.legend()
 plt.tight_layout()
 plt.show()
+
 #  2. Is there a significant difference in the average sum of the 5 main winning numbers between tuesday and friday drawings?
 # The data set starts on a Tuesday and walks back alternating between Tuesday and Friday.
 # Meanning we would need a program that gathers/ stores the sum of the 5 numbers (which are separated by a "space") within the 
