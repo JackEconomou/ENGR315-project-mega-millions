@@ -7,6 +7,10 @@ Team Name: Millionaires
 
 Contributors: Jack Economou, Bryce Jennings, and Dilan Guox
 
+Project Proposal: https://docs.google.com/document/d/1Oa5nu9hhir19RyfWEjhY_dfuXs7Q-lc3UZgoOKyJyzc/edit?usp=sharing
+
+Project Presentation: https://docs.google.com/presentation/d/1msqK-U9Koxw0gNfL0ATb6lbqmxWAWWD6XhC1Cn97y9A/edit?usp=sharing
+
 Objective and Motivation:
 We are using the winning mega millions dataset from data.gov there is a .csv file that has a winning numbers, multiplier, date, and megaball columns for our analysis.
   Questions we are asking and solving
@@ -36,13 +40,13 @@ Question 1 (populated later):
 
 
 Question 2:
-As a result of Tuesday's and Friday's averages being so close together there is no significant difference so sig_diff returns False when we run the program.
+As a result of Tuesday's and Friday's averages being so close together there is no significant difference, so sig_diff returns False when we run the program, and we can conclude that the winning numbers are being pulled fairly.
 
 
 Question 3 (populated later):
 
-Actions that need to be completed:
-(will be populated later), but we will list actions that need to be completed and use it as a guide. We will also mention any issues the group is having
+Reflections:
+- (Jack): I feel like the process was fair and relatively pretty simple and easy to follow. I was surprised by the workload, the workload was a lot less than I thought it was going to be which is great, making this a team project was definitely the right approach. From the questions that we asked I learned that the mega ball numbers are not pulled evenly and that the winning numbers are being fairly pulled which is expected but because mega million jackpots reach values in the hundreds of millions its worth asking these questions. If I did this all over again, I would make sure my code works a little earlier before the slideshow is due, although mine did work when I tested it the day of the presentation was due; I ran into a serious risk in doing so. Completing this project makes me feel like Ive learned something totally new and out of my comfort zone, in other words I feel confident in my abilities to use python to complete statistical tests. My work habits for this class specifically definitely improved by making sure the assignments were in early rather than late. This project was set up very appropriately and fair for everyone in their groups by making sure we used statistical tests that we learned in class. 
 
 References/Source Files:
 Mega-Millions.csv and data.gov
