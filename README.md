@@ -25,12 +25,17 @@ Program Execution per question:
 The program uses the numpy, pandas, and the matplot libraries alongside the scipy.stats python module. After the libraries are imported the 
 file that we will be analyzing must be called into the program file with its "file_path". Because the file resides within the repo folder
 it can be called directly using its name "Mega-Millions.csv". "Mega-Millions.csv" gets read by the "read_csv" function from the pandas library 
-so the data within the csv (Comma Separated Vallues) file can be analyzed to answer our questions.
+so the data within the csv (Comma Separated Vallues) file can be analyzed as "dataframe" to answer our questions.
 
 Question 1: Is there an even distiribution of Mega Ball numbers drawn within the entire dataset.
 
   Genrally speaking, the program tackles the question from two angles: using an independent t-test comparing every Mega Ball
 number to the datum of the number 1, and by performing and plotting a Chi^2 test.
+
+  The section starts by defining itself as "dist_mb_numb" and pulling in the read dataset "dataframe" for analysis. The data is then sorted into 
+numerical order and cleaned up (any accidental zero wntries) using the sorted and dropna python functions. An empty list called "Drawn" is then made 
+which will later be filled with the information for how many times a number was drawn and a comparison number is set. The program goes through its first for loop that counts the 
+amount of times that the Mega Ball number '1' was pulled. The comparison number specifies which Mega Ball number will act as our 'datum' in the indepent t-tests later on.
 
 Question 2 will be answered using a two sample t-test
 
@@ -57,6 +62,8 @@ Question 3 (populated later):
 
 Reflections:
 - (Jack): I feel like the process was fair and relatively pretty simple and easy to follow. I was surprised by the workload, the workload was a lot less than I thought it was going to be which is great, making this a team project was definitely the right approach. From the questions that we asked I learned that the mega ball numbers are not pulled evenly and that the winning numbers are being fairly pulled which is expected but because mega million jackpots reach values in the hundreds of millions its worth asking these questions. If I did this all over again, I would make sure my code works a little earlier before the slideshow is due, although mine did work when I tested it the day of the presentation was due; I ran into a serious risk in doing so. Completing this project makes me feel like Ive learned something totally new and out of my comfort zone, in other words I feel confident in my abilities to use python to complete statistical tests. My work habits for this class specifically definitely improved by making sure the assignments were in early rather than late. This project was set up very appropriately and fair for everyone in their groups by making sure we used statistical tests that we learned in class. 
+
+- (Bryce): 
 
 References/Source Files:
 Mega-Millions.csv and data.gov
