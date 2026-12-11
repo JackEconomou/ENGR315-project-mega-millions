@@ -18,9 +18,19 @@ We are using the winning mega millions dataset from data.gov there is a .csv fil
   2. Is there a significant difference in the average sum of the 5 main winning numbers between tuesday and friday drawings?
   3. What is the longest gap (measured in number of consecutive draws) that any individual Multiplier number has gone without being drawn?
 
-Implementation Details:
 
-Question 1 will be answered using a chi-squared test
+Program Execution per question:
+
+  Before any question is answered the program must load in the libraries that will be useful within its execution by using the import functon.
+The program uses the numpy, pandas, and the matplot libraries alongside the scipy.stats python module. After the libraries are imported the 
+file that we will be analyzing must be called into the program file with its "file_path". Because the file resides within the repo folder
+it can be called directly using its name "Mega-Millions.csv". "Mega-Millions.csv" gets read by the "read_csv" function from the pandas library 
+so the data within the csv (Comma Separated Vallues) file can be analyzed to answer our questions.
+
+Question 1: Is there an even distiribution of Mega Ball numbers drawn within the entire dataset.
+
+  Genrally speaking, the program tackles the question from two angles: using an independent t-test comparing every Mega Ball
+number to the datum of the number 1, and by performing and plotting a Chi^2 test.
 
 Question 2 will be answered using a two sample t-test
 
