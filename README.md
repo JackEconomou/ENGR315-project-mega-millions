@@ -29,13 +29,11 @@ so the data within the csv (Comma Separated Vallues) file can be analyzed as "da
 
 Question 1: Is there an even distiribution of Mega Ball numbers drawn within the entire dataset.
 
-  Genrally speaking, the program tackles the question from two angles: using an independent t-test comparing every Mega Ball
-number to the datum of the number 1, and by performing and plotting a Chi^2 test.
+Genrally speaking, the program tackles the question from two angles: using an independent t-test comparing every Mega Ball number to the datum of the number 1, and by performing and plotting a Chi^2 test.
 
-  The section starts by defining itself as "dist_mb_numb" and pulling in the read dataset "dataframe" for analysis. The data is then sorted into 
-numerical order and cleaned up (any accidental zero wntries) using the sorted and dropna python functions. An empty list called "Drawn" is then made 
-which will later be filled with the information for how many times a number was drawn and a comparison number is set. The program goes through its first for loop that counts the 
-amount of times that the Mega Ball number '1' was pulled. The comparison number specifies which Mega Ball number will act as our 'datum' in the indepent t-tests later on.
+The section starts by defining itself as "dist_mb_numb" and pulling in the read dataset "dataframe" for analysis. The data is then sorted into numerical order and cleaned up (any accidental zero wntries) using the sorted and dropna python functions. An empty list called "Drawn" is then made which will later be filled with the information for how many times a number was drawn and a comparison number is set. The comparison number specifies which Mega Ball number will act as our 'datum' in the indepent t-tests later on. The program goes through its first for loop that counts the amount of times that the Mega Ball number '1' was pulled, which is our comparison number.
+
+Next the program sets another empty list called "Findings" and sets the alpha for our independent t-tests. It follows with the second for loop that performs the independent t-test, looping through for the amount of Mega Ball numbers (52) in the sorted list of draws. This for loop tracks 
 
 Question 2 will be answered using a two sample t-test
 
