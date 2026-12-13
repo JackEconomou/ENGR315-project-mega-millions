@@ -67,29 +67,17 @@ accepted_MB = Findings_dataframe.loc[Findings_dataframe['Null Hypothesis'] == 1]
 print(rejected_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
 print(accepted_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
 ######
-
+Mega_Ball = Findings_dataframe['Comparing Number']
 NTD = Findings_dataframe['Number of Times Drawn']
-Picked_least = NTD.min()
-Picked_most = NTD.max()
-bins = np.linspace(Picked_least, Picked_most, 9)
+
+bins = np.linspace(0, 53, 52)
 bins_inf = np.r_[-np.inf, bins, np.inf] 
 
-Observed_Counts, _ = np.histogram(NTD, bins =bins_inf, density = False)
-
+#Observed_Counts, _ = np.histogram(NTD, bins =bins_inf, density = False)
 Expected_Avg = np.mean(NTD)
-expected_std = np.std(NTD, ddof = 1)
-if expected_std == 0:
-    expected_std = 1.0
-expected_prob = np.diff(norm.cdf(bins_inf, loc=Expected_Avg, scale=expected_std))
-expected_count = expected_prob * np.sum(Observed_Counts)
-#Calculates the expected probability of each bin based on the normal distribution curve.
-if np.sum(expected_count) > 0:
-    expected_count = expected_count * (np.sum(Observed_Counts)/np.sum(expected_count))
+expected_NTD = np.full(NTD, Expected_Avg, dtype=float)
 
-Min_picked_Obs = np.min(Observed_Counts)
-Max_picked_Obs = np.max(Observed_Counts)
-
-Chi_stat, P_Value = chisquare(f_obs = Observed_Counts, f_exp = expected_count)
+Chi_stat, P_Value = chisquare(f_obs = NTD, f_exp = expected_NTD)
 
 
 plt.figure(figsize=(8, 5))
@@ -101,7 +89,7 @@ plt.hist(
     label='Observed Draw Counts',
 )
 
-x = np.linspace(Picked_least, Picked_most, 100)
+x = np.linspace(0, 53, 52)
 bin_width = bins[1] - bins[0]
 curve_y = (norm.pdf(x, loc=Expected_Avg, scale=expected_std)*len(NTD)*bin_width)
 plt.plot(
