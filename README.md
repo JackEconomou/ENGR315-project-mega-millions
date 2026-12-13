@@ -21,7 +21,7 @@ We are using the winning mega millions dataset from data.gov there is a .csv fil
 
 Program Execution per question:
 
-  Before any question is answered the program must load in the libraries that will be useful within its execution by using the import functon.
+Before any question is answered the program must load in the libraries that will be useful within its execution by using the import functon.
 The program uses the numpy, pandas, and the matplot libraries alongside the scipy.stats python module. After the libraries are imported the 
 file that we will be analyzing must be called into the program file with its "file_path". Because the file resides within the repo folder
 it can be called directly using its name "Mega-Millions.csv". "Mega-Millions.csv" gets read by the "read_csv" function from the pandas library 
@@ -33,7 +33,7 @@ Genrally speaking, the program tackles the question from two angles: using an in
 
 The section starts by defining itself as "dist_mb_numb" and pulling in the read dataset "dataframe" for analysis. The data is then sorted into numerical order and cleaned up (any accidental zero wntries) using the sorted and dropna python functions. An empty list called "Drawn" is then made which will later be filled with the information for how many times a number was drawn and a comparison number is set. The comparison number specifies which Mega Ball number will act as our 'datum' in the indepent t-tests later on. The program goes through its first for loop that counts the amount of times that the Mega Ball number '1' was pulled, which is our comparison number.
 
-Next the program sets another empty list called "Findings" and sets the alpha for our independent t-tests. It follows with the second for loop that performs the independent t-test, looping through for the amount of Mega Ball numbers (52) in the sorted list of draws. This for loop tracks 
+Next the program sets another empty list called "Findings" and sets the alpha for our independent t-tests (0.05). It follows with the second for loop that performs the independent t-test, looping through for the amount of Mega Ball numbers (52) in the sorted list of draws. This for loop tracks the other Mega Ball numbers, how many times their drawn, and the independent t-test comparing the other number to 1. Then the program checks if the p-value of the t-test is "Null_or_Not" (rejected/ accepted) and marks it with a 0 or 1. Then a table is built and appended to "Findings" containing the given Mega Ball number, Number of times it was drawn, the difference in draws between the number and the comparison number, the p-value, the t-stat, and the hypothesis result. 
 
 Question 2 will be answered using a two sample t-test
 
