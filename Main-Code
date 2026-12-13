@@ -66,32 +66,21 @@ def dist_mb_numb(dataframe):
     #print(accepted_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
 ######
 
+    Mega_Ball = Findings_dataframe['Comparing Number']
     NTD = Findings_dataframe['Number of Times Drawn']
-    Picked_least = NTD.min()
-    Picked_most = NTD.max()
-    bins = np.linspace(Picked_least, Picked_most, 9)
-    bins_inf = np.r_[-np.inf, bins, np.inf] 
 
-    Observed_Counts, _ = np.histogram(NTD, bins =bins_inf, density = False)
+    # Expected (uniform) draws per Mega Ball number
+    Expected_Avg = float(np.mean(NTD))
+    expected_std = float(np.std(NTD, ddof=1))
+    expected_NTD = np.full(len(NTD), Expected_Avg, dtype=float)
 
-    Expected_Avg = np.mean(NTD)
-    expected_std = np.std(NTD, ddof = 1)
-    if expected_std == 0:
-        expected_std = 1.0
-    expected_prob = np.diff(norm.cdf(bins_inf, loc=Expected_Avg, scale=expected_std))
-    expected_count = expected_prob * np.sum(Observed_Counts)
-#Calculates the expected probability of each bin based on the normal distribution curve.
-    if np.sum(expected_count) > 0:
-        expected_count = expected_count * (np.sum(Observed_Counts)/np.sum(expected_count))
+    # Chi-square goodness-of-fit test across Mega Ball numbers
+    Chi_stat, P_Value = chisquare(f_obs=NTD, f_exp=expected_NTD)
+    print(f"Chi-square statistic: {Chi_stat:.4f}, p-value: {P_Value:.4f}")
 
-    Min_picked_Obs = np.min(Observed_Counts)
-    Max_picked_Obs = np.max(Observed_Counts)
+    return dataframe, Number_of_Times_Drawn, rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, expected_NTD, expected_stdm, Mega_Ball
 
-    Chi_stat, P_Value = chisquare(f_obs = Observed_Counts, f_exp = expected_count)
-
-    return dataframe, Number_of_Times_Drawn, rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, Expected_Avg, expected_std
-
-dataframe, Number_of_Times_Drawn, rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, Expected_Avg, expected_std = dist_mb_numb(dataframe)
+dataframe, Number_of_Times_Drawn, rejected_MB, accepted_MB, NTD, Picked_least, Picked_most, bins_inf, expected_NTD, expected_std, Mega_Ball = dist_mb_numb(dataframe)
 print(f"Total draws in dataset: {len(dataframe)}")
 print(f"Number 1 drawn as Mega Ball: {Number_of_Times_Drawn} times\n")
 
@@ -99,17 +88,17 @@ print(f"Number 1 drawn as Mega Ball: {Number_of_Times_Drawn} times\n")
 print(rejected_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
 print(accepted_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
 
-plt.figure(figsize=(8, 5))
-plt.hist( NTD, bins=bins_inf, alpha=0.6, edgecolor='black', label='Observed Draw Counts',)
+#Plot with Mega Ball numbers on the x-axis and draw counts on the y-axis
+plt.figure(figsize=(10, 5))
+plt.bar( Mega_Ball, NTD, width=0.8, alpha=0.65, edgecolor='black', label='Observed Draw Counts',)
 
-x = np.linspace(Picked_least, Picked_most, 100)
-bin_width = bins_inf[1] - bins_inf[0]
-curve_y = (norm.pdf(x, loc=Expected_Avg, scale=expected_std)*len(NTD)*bin_width)
-plt.plot( x, curve_y, linewidth=2, color='r', label='Expected Normal Distribution',)
+#The average amount of pulls for a Mega Ball number (49 Pulls in the given dataset)
+plt.plot(Mega_Ball, expected_NTD, linewidth=2, color='r', linestyle='--', label=f'Average Draws ({Expected_Avg:.1f})',)
 
-plt.xlabel('Number of Times Drawn')
-plt.ylabel('Count of Mega Ball Numbers')
-plt.title('Mega Ball Draw Frequency Distribution')
+plt.xticks(Mega_Ball)
+plt.xlabel('Mega Ball Number')
+plt.ylabel('Number of Times Drawn')
+plt.title('Mega Ball Draw Counts vs. Average Distribution')
 plt.legend()
 plt.tight_layout()
 plt.show()

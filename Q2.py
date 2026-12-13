@@ -2,7 +2,8 @@ import numpy as np
 from scipy.stats import ttest_1samp, ttest_ind, chisquare, norm
 import pandas as pd
 import matplotlib.pyplot as plt
-from datetime import datetime
+
+
 
 file_path = "Mega-Millions.csv"
 
@@ -70,39 +71,40 @@ print(accepted_MB[['Comparing Number', 'Number of Times Drawn', 'The difference 
 Mega_Ball = Findings_dataframe['Comparing Number']
 NTD = Findings_dataframe['Number of Times Drawn']
 
-bins = np.linspace(0, 53, 52)
-bins_inf = np.r_[-np.inf, bins, np.inf] 
+# Expected (uniform) draws per Mega Ball number
+Expected_Avg = float(np.mean(NTD))
+expected_std = float(np.std(NTD, ddof=1))
+expected_NTD = np.full(len(NTD), Expected_Avg, dtype=float)
 
-#Observed_Counts, _ = np.histogram(NTD, bins =bins_inf, density = False)
-Expected_Avg = np.mean(NTD)
-expected_NTD = np.full(NTD, Expected_Avg, dtype=float)
+# Chi-square goodness-of-fit test across Mega Ball numbers
+Chi_stat, P_Value = chisquare(f_obs=NTD, f_exp=expected_NTD)
+print(f"Chi-square statistic: {Chi_stat:.4f}, p-value: {P_Value:.4f}")
 
-Chi_stat, P_Value = chisquare(f_obs = NTD, f_exp = expected_NTD)
-
-
-plt.figure(figsize=(8, 5))
-plt.hist(
+# Bar chart with Mega Ball numbers on the x-axis and draw counts on the y-axis
+plt.figure(figsize=(10, 5))
+plt.bar(
+    Mega_Ball,
     NTD,
-    bins=bins,
-    alpha=0.6,
+    width=0.8,
+    alpha=0.65,
     edgecolor='black',
     label='Observed Draw Counts',
 )
 
-x = np.linspace(0, 53, 52)
-bin_width = bins[1] - bins[0]
-curve_y = (norm.pdf(x, loc=Expected_Avg, scale=expected_std)*len(NTD)*bin_width)
+# Line mapping the average number of times each Mega Ball number is drawn
 plt.plot(
-    x,
-    curve_y,
+    Mega_Ball,
+    expected_NTD,
     linewidth=2,
     color='r',
-    label='Expected Normal Distribution',
+    linestyle='--',
+    label=f'Average Draws ({Expected_Avg:.1f})',
 )
 
-plt.xlabel('Number of Times Drawn')
-plt.ylabel('Count of Mega Ball Numbers')
-plt.title('Mega Ball Draw Frequency Distribution')
+plt.xticks(Mega_Ball)
+plt.xlabel('Mega Ball Number')
+plt.ylabel('Number of Times Drawn')
+plt.title('Mega Ball Draw Counts vs. Average Distribution')
 plt.legend()
 plt.tight_layout()
 plt.show()
