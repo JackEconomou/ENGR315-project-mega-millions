@@ -8,14 +8,9 @@ file_path = "Mega-Millions.csv"
 dataframe = pd.read_csv(file_path)
 
 #  1. Is there an even distribution between mega ball numbers drawn?
-# Can be solved with multpiple ways. 
-# Morgul recommended that we compare individual numbers with paired ttests:# ie. (1-2, 1-3, 1-4, 1-5, 1-6, 1-8, 1-9, 1-10, etc...)
-#The independent ttests should print if the difference betweeen the two mega ball numbers
-# are significant and which pair carries the more significant difference.
-#The "simpler" way to do this is with a chi^2 test. The chi^2 test will have the Mega Ball nummbers
-# themselves acting as bins. ( bins = np.linspace( 1, 52)) The bins will get filled with the count of how many times said number
-# is pulled. The test will have its mean and standard deviation calculated like it was in the previous project/ exam
-# Most likely utilizing a for loop, independent ttests, and chi^2
+"""The following section loops through the entire dataset counting how many times the a Mega Ball number is drawn. That 
+information is then used to perform independent t-tests comparing number 1 to every other number and determining whether 
+there is a statistically significant difference between the number 1 and the other numbers. """
 def dist_mb_numb(dataframe):
     Numerical_MBNumbers = sorted(dataframe['Mega Ball'].dropna().unique()) #Putting the Mega Ball numbers in order from low to high
 # for ease of calculation and comparison.
@@ -27,31 +22,28 @@ def dist_mb_numb(dataframe):
         Drawn[draw_number] = (dataframe['Mega Ball'] == draw_number)
     List_of_Occurance = Drawn[Comparison_Spotlight] #Controls the print of the amoount of times x number is drawn
     Number_of_Times_Drawn = int(np.sum(List_of_Occurance))
-    #print(f"Total draws in dataset: {len(dataframe)}")
-    #print(f"Number 1 drawn as Mega Ball: {Number_of_Times_Drawn} times\n")
 
-    Findings = []
+    Findings = [] #Creates an empty list/ variable that will be filled later as a table.
     alpha = 0.05
 
-    for Number in Numerical_MBNumbers:
-
-    #if Number == Comparison_Spotlight:
-    #   continue #We skipping whatever number we're comparing to since it would be the null hypothesis
-                #because it's the same data
+    for Number in Numerical_MBNumbers: #Loops through for however many Mega Ball numbers are represented. And performing the independent
+    #t-tests, recording the p_values and t-stats for each number
         Other_Number_Occurance = Drawn[Number]
         Other_Number_of_Times_Drawn =int(np.sum(Other_Number_Occurance))
         t_stat, p_value = ttest_ind(List_of_Occurance, Other_Number_Occurance, equal_var = False)
 
-        if p_value < alpha:
+        if p_value < alpha: #Deciding whether a Mega Ball numbers p-value is rejected or accepted
             Null_or_Not = 0
         else:
             Null_or_Not = 1
+
+        #Creating a new list that displays the number, the amount of times its been drawn, the difference 
+        #in draws between it and 1, and the p-value in of the independent t-test
         Findings.append({
             'Comparing Number': Number,
             'Number of Times Drawn': Other_Number_of_Times_Drawn,
             'The difference in draws': Number_of_Times_Drawn - Other_Number_of_Times_Drawn,
             'The p-value of the difference': float(p_value),
-            'The TStat between the Mega Ball numbers': np.round(float(t_stat), 2),
             'Null Hypothesis': Null_or_Not
             })
     
@@ -61,10 +53,6 @@ def dist_mb_numb(dataframe):
     rejected_MB = Findings_dataframe.loc[Findings_dataframe['Null Hypothesis'] == 0]
     accepted_MB = Findings_dataframe.loc[Findings_dataframe['Null Hypothesis'] == 1]
 
-######
-    #print(rejected_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
-    #print(accepted_MB[['Comparing Number', 'Number of Times Drawn', 'The difference in draws', 'The p-value of the difference']], '\n')
-######
 
     Mega_Ball = Findings_dataframe['Comparing Number']
     NTD = Findings_dataframe['Number of Times Drawn']
